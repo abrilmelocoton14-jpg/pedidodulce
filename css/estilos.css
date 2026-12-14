@@ -1,0 +1,200 @@
+/* =====================================================================
+   ESTILOS DE PEDIDODULCE
+   Para cambiar los colores de toda la app, empieza por estas variables.
+   ===================================================================== */
+:root{
+  --fondo:#FFF6F3;      /* fondo de la página */
+  --texto:#4A2C3A;      /* letras */
+  --gris:#7A5B68;       /* letras secundarias */
+  --principal:#C2456B;  /* botones principales */
+  --suave:#FFE3EA;      /* menú lateral y botones claros */
+  --borde:#F3C9D4;      /* borde de los campos */
+  --enlace:#B03A5F;     /* enlaces */
+  --error:#9B2C3B;      /* mensajes de error */
+  --letra:'Nunito',system-ui,sans-serif;          /* letra de los textos */
+  --letra-titulos:'Fredoka',system-ui,sans-serif; /* letra de los títulos */
+}
+
+/* ----- general ----- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--letra)}
+a{color:var(--enlace)}
+h1,h2,h3,.cifra,.marca{font-family:var(--letra-titulos);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:34px} h2{font-size:20px} h3{font-size:18px}
+p{margin:0}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gris{color:var(--gris)} .chico{font-size:14px} .negrita{font-weight:700}
+.oculto{display:none!important}
+
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+.lado{flex:1 1 240px;max-width:260px;background:var(--suave);padding:28px 20px;display:flex;flex-direction:column;gap:26px}
+.marca{display:flex;align-items:center;gap:12px;font-size:22px}
+.logo{width:46px;height:46px;border-radius:15px;background:#fff;color:var(--principal);display:flex;align-items:center;justify-content:center}
+.logo svg{width:26px;height:26px}
+.lado nav{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--texto);font:700 16px var(--letra);text-decoration:none;cursor:pointer}
+.item.activo{background:#fff}
+.salir{margin-top:auto}
+main{flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px}
+
+.caja{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.entre{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.crece{flex:1 1 200px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:2px solid transparent;border-radius:14px;background:var(--suave);color:var(--texto);font:700 15px var(--letra);text-decoration:none;cursor:pointer}
+.btn.primario{background:var(--principal);color:#fff}
+.btn.borde{background:#fff;border-color:#E3A9B7;color:#8C2447}
+.btn.peligro{background:#8C2447;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.icono{width:44px;height:44px;min-height:44px;padding:0;color:var(--principal)}
+
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;height:50px;padding:0 14px;border-radius:14px;border:2px solid var(--borde);background:#FFFBFC;font:16px var(--letra);color:var(--texto)}
+textarea{height:auto;min-height:92px;padding:12px 16px;resize:vertical}
+.lupa{position:relative}
+.lupa svg{position:absolute;left:14px;top:15px;color:var(--gris);pointer-events:none}
+.lupa input{padding-left:44px}
+.mal input,.mal select{border-color:#D6384F}
+.error{font-size:13px;font-weight:700;color:var(--error)}
+
+.pastilla{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.pastilla svg{width:16px;height:16px}
+.punto{width:10px;height:10px;border-radius:50%;flex:none}
+
+.tabla{overflow-x:auto}
+.tr{display:grid;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #F3D9E0}
+.th{padding:0 0 10px;border-bottom-width:2px;font-size:13px;font-weight:700;color:var(--gris)}
+.t-dash .tr{grid-template-columns:130px minmax(200px,1.6fr) 110px 200px 100px 48px;min-width:880px}
+.t-ped .tr{grid-template-columns:minmax(200px,1.6fr) 110px 210px 90px 90px 116px;min-width:920px}
+.t-cli .tr{grid-template-columns:minmax(200px,1.4fr) 170px 120px 100px;min-width:700px}
+.nombre{font-size:16px;font-weight:700;color:var(--texto)}
+
+.tarjeta{flex:1 1 200px;background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.cifra{font-size:30px}
+.indicador{flex:1 1 220px;background:#fff;border-radius:24px;padding:20px;display:flex;align-items:center;gap:16px}
+.cuadro{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.cuadro svg{width:26px;height:26px}
+.aviso-plazo{border:2px solid #F4B8C4}
+
+.selector{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--suave)}
+.selector .btn{background:transparent;min-height:42px}
+.selector .btn.on{background:#fff}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:600px}
+.dia{min-height:92px;padding:10px;border-radius:16px;border:2px solid #F3D9E0;background:#FFFBFA;color:var(--texto);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;font:700 16px var(--letra);cursor:pointer}
+.dia.pasado{background:#F7F0F1;color:var(--gris)}
+.dia.hoy{border-color:#E8A3B6}
+.dia.sel{background:var(--suave);border-color:var(--principal)}
+
+.chip{border-radius:999px;background:#fff;border-color:var(--borde);min-height:42px}
+.chip.on{background:var(--principal);border-color:var(--principal);color:#fff}
+.chip b{min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--suave);color:var(--texto);font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.chip.on b{background:#fff;color:#8A2547}
+
+.formulario{max-width:860px;width:100%;display:flex;flex-direction:column;gap:20px}
+.resumen-precio{flex:1 1 200px;background:var(--fondo);border-radius:18px;padding:16px}
+.detalle{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.detalle > .izq{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.detalle > .der{flex:1 1 320px;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+dl{margin:0;display:flex;flex-wrap:wrap;gap:18px 24px}
+dl > div{flex:1 1 200px} dl > .ancho{flex-basis:100%}
+dt{font-size:13px;font-weight:700;color:var(--gris)} dd{margin:4px 0 0}
+.monto{flex:1 1 130px;background:var(--fondo);border-radius:16px;padding:12px 14px;font-size:18px;font-weight:700}
+.monto small{display:block;font-size:13px;color:var(--gris)}
+.pago{display:flex;justify-content:space-between;gap:6px;padding:10px 14px;border-radius:14px;background:#FFFBFA;border:1px solid #F3D9E0;font-size:15px}
+.panel{background:var(--fondo);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+
+.login{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:#FFEEF1}
+.login .bola{position:absolute;border-radius:50%}
+.login form{position:relative;width:100%;max-width:440px;background:#fff;border-radius:28px;padding:40px 36px;box-shadow:0 14px 40px rgba(194,69,107,.14);display:flex;flex-direction:column;gap:18px}
+.login .logo{width:76px;height:76px;border-radius:26px;background:#FFD9E2;margin:0 auto}
+.login .logo svg{width:42px;height:42px}
+
+.foto{position:relative;width:130px;height:130px}
+.foto .ver{width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--suave);cursor:pointer}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .quitar{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#8C2447;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.foto.nueva{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #E8A3B6;border-radius:18px;background:var(--fondo);color:var(--enlace);font-size:13px;cursor:pointer}
+.foto.nueva:focus-within{outline:2px solid var(--enlace)}
+.foto.nueva input{position:absolute;width:1px;height:1px;opacity:0}
+#visor{border:0;border-radius:18px;padding:12px;max-width:94vw}
+#visor img{display:block;max-width:100%;max-height:80vh;margin:0 auto 10px;border-radius:10px}
+#visor::backdrop{background:rgba(74,44,58,.75)}
+#mensaje{white-space:pre-line;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:90vw;padding:14px 18px;border-radius:14px;background:var(--texto);color:#fff;font-weight:700;z-index:10}
+#impresion{display:none}
+/* ----- colores de cada estado ----- */
+.est-seguimiento{background:#EBE1FA;color:#4B2E8C}
+.est-confirmado{background:#D9ECFB;color:#124A7C}
+.est-entregado{background:#CFEFE9;color:#0F5D52}
+.est-cancelado{background:#E8E4E6;color:#55494F}
+.est-perdido{background:#F7E0D2;color:#7A3A12}
+.punto.grande{width:14px;height:14px;margin-top:4px;background:currentColor}
+.det{font-size:13px;color:var(--gris)}
+.det-ambar{color:#8A5A00;font-weight:700}
+.det-rojo{color:var(--error);font-weight:700}
+
+/* ----- urgencia: rojo, ámbar y verde ----- */
+.urg-rojo{background:#FBD9DC;color:#8E1F31}
+.urg-ambar{background:#FFE7AD;color:#6B4600}
+.urg-verde{background:#D3F0DF;color:#1B5E3F}
+.punto.rojo{background:#D6384F}
+.punto.ambar{background:#E59A00}
+.punto.verde{background:#2E9E6B}
+
+/* ----- detalles de cada pantalla ----- */
+.pendientes{background:#FFF1CC}
+.cuadro.rosa{background:#FFD9E2;color:var(--principal)}
+.cuadro.lila{background:#EBE1FA;color:#4B2E8C}
+.cuadro.menta{background:#D3F0DF;color:#1B5E3F}
+.cuadro.peligro{width:44px;height:44px;border-radius:50%;background:#FDE8EA;color:var(--error)}
+.texto-aviso{flex:1 1 300px}
+.semana.nombres{text-align:center;margin-bottom:8px}
+.pastilla.marca-hoy{min-height:20px;font-size:12px;background:var(--principal);color:#fff}
+.pastilla.cuenta{background:#EBE1FA;color:#4B2E8C;font-size:13px}
+.pastilla.exito{min-height:44px;background:#D3F0DF;color:#1B5E3F}
+.monto.destacado{background:var(--suave)}
+.caja.mensaje-wa{padding:14px;border-radius:14px}
+.enlace-limpio{color:inherit;text-decoration:none}
+.sin-linea{text-decoration:none}
+#impresion p{margin:10px 0}
+
+/* ----- círculos de la pantalla de ingreso ----- */
+.login .bola1{left:-90px;top:-90px;width:320px;height:320px;background:#FFD9E2}
+.login .bola2{right:-70px;bottom:-110px;width:360px;height:360px;background:#DCEFE6}
+.login .bola3{right:12%;top:70px;width:96px;height:96px;background:#FFF0C2}
+.login .bola4{left:10%;bottom:80px;width:72px;height:72px;background:#E8DDF8}
+
+/* ----- ayudas de acomodo ----- */
+.g6{gap:6px} .g8{gap:8px} .g10{gap:10px} .g12{gap:12px} .g16{gap:16px}
+.col.g12{gap:12px}
+.arriba{align-items:flex-start} .abajo{align-items:flex-end} .estirar{align-items:stretch}
+.derecha{justify-content:flex-end} .centrado{text-align:center}
+.sin-salto{flex-wrap:nowrap}
+.corto{max-width:200px} .campo-medio{max-width:320px} .ancho-medio{max-width:560px}
+
+/* ----- celular ----- */
+@media (max-width:800px){
+  .lado{max-width:none;flex-basis:100%;padding:16px;gap:12px}
+  .lado nav{flex-direction:row;flex-wrap:wrap}
+  .salir{margin-top:0}
+  main{padding:16px;flex-basis:100%}
+  .caja{padding:16px}
+  .tabla{overflow:visible}
+  .tabla .th{display:none}
+  .t-dash .tr,.t-ped .tr,.t-cli .tr{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:10px}
+  .tabla .tr > *{min-width:0;overflow-wrap:anywhere}
+  .tabla .pastilla{white-space:normal;font-size:13px;padding:0 8px}
+  .t-dash .tr:not(.th) > :nth-child(5)::before,.t-ped .tr:not(.th) > :nth-child(5)::before{content:"Saldo: "}
+  .t-ped .tr:not(.th) > :nth-child(4)::before{content:"Precio: "}
+  .t-cli .tr:not(.th) > :nth-child(3)::before{content:"Último pedido: "}
+  .semana{min-width:0;gap:4px}
+  .dia{min-height:64px;padding:4px 0;align-items:center;font-size:14px}
+  .dia .pastilla{min-height:20px;padding:0 6px}
+  .dia .largo{display:none}
+}
+@media print{
+  body{background:#fff}
+  #app,#mensaje{display:none!important}
+  #impresion{display:block;padding:24px}
+}

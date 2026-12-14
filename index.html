@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PedidoDulce</title>
+<meta name="theme-color" content="#FFE3EA">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="impresion"></div>
+<dialog id="visor" aria-label="Foto de referencia"><img alt="Foto de referencia ampliada"><form method="dialog"><button class="btn">Cerrar</button></form></dialog>
+<div id="mensaje" class="oculto" role="status"></div>
+
+<!-- el orden importa: cada archivo usa lo que definen los anteriores -->
+<script src="js/config.js"></script>
+<script src="js/utilidades.js"></script>
+<script src="js/reglas.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/componentes.js"></script>
+<script src="js/pantallas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
